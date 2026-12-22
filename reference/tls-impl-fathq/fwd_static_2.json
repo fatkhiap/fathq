@@ -1,0 +1,11 @@
+{
+ "mode": "static",
+ "bits": 16,
+ "epochs": 3,
+ "target_epoch": 0,
+ "attacker_state_source": "hedge state after handshake 3",
+ "past_session_recovered": true,
+ "guesses": 45207,
+ "seconds": 0.131213922,
+ "handshake_traffic_secret_matches_keylog": true
+}

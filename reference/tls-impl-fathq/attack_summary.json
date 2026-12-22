@@ -1,0 +1,32 @@
+{
+ "bits16": {
+  "runs": 10,
+  "confirmed": 10,
+  "guesses_median": 19551,
+  "guesses_min": 5970,
+  "guesses_max": 59657,
+  "seconds_median": 0.08,
+  "seconds_min": 0.03,
+  "seconds_max": 0.29
+ },
+ "bits20": {
+  "runs": 5,
+  "confirmed": 5,
+  "guesses_median": 498981,
+  "guesses_min": 250075,
+  "guesses_max": 748393,
+  "seconds_median": 2.13,
+  "seconds_min": 1.13,
+  "seconds_max": 2.98
+ },
+ "bits24": {
+  "runs": 3,
+  "confirmed": 3,
+  "guesses_median": 3332897,
+  "guesses_min": 920228,
+  "guesses_max": 4401717,
+  "seconds_median": 12.93,
+  "seconds_min": 4.22,
+  "seconds_max": 17.64
+ }
+}

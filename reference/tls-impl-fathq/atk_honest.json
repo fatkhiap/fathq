@@ -1,0 +1,16 @@
+{
+ "mode": "honest",
+ "bits": 16,
+ "true_seed": 0,
+ "attacker_has_signing_key": false,
+ "attacker_has_device_secret": false,
+ "found": false,
+ "found_seed": 0,
+ "guesses": 65536,
+ "seconds": 0.022912783,
+ "server_key_share_reproduced": false,
+ "handshake_traffic_secret_matches_keylog": false,
+ "attacker_cannot_evaluate_hedge": false,
+ "workers": 4,
+ "limit": 65536
+}

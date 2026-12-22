@@ -1,0 +1,11 @@
+{
+ "mode": "qsh",
+ "bits": 16,
+ "epochs": 3,
+ "target_epoch": 0,
+ "attacker_state_source": "hedge state after handshake 3",
+ "past_session_recovered": false,
+ "guesses": 65536,
+ "seconds": 0.189765655,
+ "handshake_traffic_secret_matches_keylog": false
+}
