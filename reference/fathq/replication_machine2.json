@@ -22,7 +22,7 @@
   "control": {
    "atk_rfc8937_16_noshor": false,
    "atk_honest": false,
-   "atk_fathq_16_nosecret": false,
+   "atk_fathq_16_nokey": false,
    "atk_fathq_16_poscontrol": true
   },
   "forward": {
