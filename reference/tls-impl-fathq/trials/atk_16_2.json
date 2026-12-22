@@ -1,0 +1,16 @@
+{
+ "mode": "rfc8937",
+ "bits": 16,
+ "true_seed": 47561,
+ "attacker_has_signing_key": true,
+ "attacker_has_device_secret": false,
+ "found": true,
+ "found_seed": 47561,
+ "guesses": 46046,
+ "seconds": 0.241962421,
+ "server_key_share_reproduced": true,
+ "handshake_traffic_secret_matches_keylog": true,
+ "attacker_cannot_evaluate_hedge": false,
+ "workers": 4,
+ "limit": 65536
+}
