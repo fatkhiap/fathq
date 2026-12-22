@@ -80,4 +80,6 @@ Individual steps can be run from `fathq/`, for example
 
 ## License
 
-MIT, see `LICENSE`.
+MIT, see `LICENSE`. The two files in `tls-impl-fathq/_stdpatch/` are modified
+copies of the Go standard library and stay under Go's BSD-style license
+(https://go.dev/LICENSE).
