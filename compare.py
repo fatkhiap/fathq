@@ -227,8 +227,8 @@ if s:
             row('INFO', 'RFC 8937 %s: median guesses' % b, s[b]['guesses_median'], a[b]['guesses_median'])
 for name, key in (('atk_rfc8937_16_noshor.json', 'handshake_traffic_secret_matches_keylog'),
                   ('atk_honest.json', 'handshake_traffic_secret_matches_keylog'),
-                  ('atk_fathq_16_nosecret.json', 'handshake_traffic_secret_matches_keylog'),
-                  ('atk_fathq_16_nosecret.json', 'attacker_cannot_evaluate_hedge'),
+                  ('atk_fathq_16_nokey.json', 'handshake_traffic_secret_matches_keylog'),
+                  ('atk_fathq_16_nokey.json', 'attacker_cannot_evaluate_hedge'),
                   ('atk_fathq_16_poscontrol.json', 'handshake_traffic_secret_matches_keylog')):
     s = load('t', name)
     if s:
