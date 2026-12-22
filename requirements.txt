@@ -1,0 +1,4 @@
+# Versions used for the reference run (Python 3.12, 3.13 and 3.14).
+numpy==2.5.5
+kyber-py==1.2.0
+cryptography==51.0.1
