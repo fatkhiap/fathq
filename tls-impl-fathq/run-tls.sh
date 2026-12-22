@@ -54,7 +54,7 @@ attack() {
   # 4. FATH-Q with a 16-bit weak RNG: a quantum attacker cannot evaluate the hedge.
   #    Positive control: given the device secret, the same handshake opens.
   "$BIN" run -mode fathq -bits 16 -out results/hs_fathq_16.json > /dev/null
-  "$BIN" attack -in results/hs_fathq_16.json -out results/atk_fathq_16_nosecret.json > /dev/null
+  "$BIN" attack -in results/hs_fathq_16.json -out results/atk_fathq_16_nokey.json > /dev/null
   "$BIN" attack -in results/hs_fathq_16.json -device-secret -out results/atk_fathq_16_poscontrol.json > /dev/null
   summary
 }
@@ -79,7 +79,7 @@ for b in (16, 20, 24):
 json.dump(out, open('results/attack_summary.json', 'w'), indent=1)
 tot = sum(v['runs'] for v in out.values()); ok = sum(v['confirmed'] for v in out.values())
 print('RFC 8937 opened by the quantum attacker: %d of %d handshakes' % (ok, tot))
-for n in ('atk_rfc8937_16_noshor', 'atk_honest', 'atk_fathq_16_nosecret', 'atk_fathq_16_poscontrol'):
+for n in ('atk_rfc8937_16_noshor', 'atk_honest', 'atk_fathq_16_nokey', 'atk_fathq_16_poscontrol'):
     try:
         x = json.load(open('results/%s.json' % n))
         print('%-26s opened=%s' % (n, x['handshake_traffic_secret_matches_keylog']))
