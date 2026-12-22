@@ -1,0 +1,103 @@
+{
+ "note": "microseconds per handshake, hedging only, three 64-octet draws",
+ "protocol": {
+  "draws_per_handshake": 3,
+  "octets_per_draw": 64,
+  "handshakes_per_round": 200,
+  "rounds": 61,
+  "mode_order": "shuffled every round",
+  "rfc8937": "signature cached as RFC 8937 Section 3 allows; the XOF versions use SHAKE256, which is fair because RFC 8937 names HKDF only as an example",
+  "excluded": "ML-KEM, X25519 and writing the state to disk"
+ },
+ "us_per_handshake": {
+  "rfc8937_hkdf_per_draw": 25.03,
+  "rfc8937_hkdf_per_session": 19.42,
+  "static_hkdf": 19.97,
+  "qsh_hkdf": 27.94,
+  "c2_hkdf": 20.47,
+  "rfc8937_xof_2stage": 3.54,
+  "rfc8937_xof_merged": 1.96,
+  "fathq": 2.12
+ },
+ "diff_vs_rfc8937_xof_merged": {
+  "rfc8937_hkdf_per_draw": {
+   "median": 23.13,
+   "ci95": [
+    23.09,
+    23.19
+   ],
+   "positive": 61,
+   "negative": 0,
+   "of": 61,
+   "sign_test_p": 0.0
+  },
+  "rfc8937_hkdf_per_session": {
+   "median": 17.53,
+   "ci95": [
+    17.47,
+    17.56
+   ],
+   "positive": 61,
+   "negative": 0,
+   "of": 61,
+   "sign_test_p": 0.0
+  },
+  "static_hkdf": {
+   "median": 18.01,
+   "ci95": [
+    17.96,
+    18.11
+   ],
+   "positive": 61,
+   "negative": 0,
+   "of": 61,
+   "sign_test_p": 0.0
+  },
+  "qsh_hkdf": {
+   "median": 26.04,
+   "ci95": [
+    25.96,
+    26.13
+   ],
+   "positive": 61,
+   "negative": 0,
+   "of": 61,
+   "sign_test_p": 0.0
+  },
+  "c2_hkdf": {
+   "median": 18.52,
+   "ci95": [
+    18.5,
+    18.56
+   ],
+   "positive": 61,
+   "negative": 0,
+   "of": 61,
+   "sign_test_p": 0.0
+  },
+  "rfc8937_xof_2stage": {
+   "median": 1.63,
+   "ci95": [
+    1.6,
+    1.66
+   ],
+   "positive": 61,
+   "negative": 0,
+   "of": 61,
+   "sign_test_p": 0.0
+  },
+  "fathq": {
+   "median": 0.14,
+   "ci95": [
+    0.12,
+    0.17
+   ],
+   "positive": 53,
+   "negative": 8,
+   "of": 61,
+   "sign_test_p": 0.0
+  }
+ },
+ "steal_pct_before": 0.0639,
+ "steal_pct_after": 0.0634
+}

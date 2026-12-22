@@ -1,0 +1,97 @@
+{
+ "seed": 20261221,
+ "alpha_per_detector": 0.001,
+ "results": [
+  {
+   "name": "Fork: parent and child emit the same coins",
+   "broken": true,
+   "note": "(broken RNG, same peer: worst case)"
+  },
+  {
+   "name": "Fork on RFC 8937: parent and child are equal",
+   "broken": true,
+   "note": "(hedge key and counter are copied too)"
+  },
+  {
+   "name": "Fork with FATH-Q re-keying: still equal",
+   "broken": false,
+   "note": "(the mitigation works if this row holds)"
+  },
+  {
+   "name": "Thread race: some coins are issued twice",
+   "broken": false,
+   "note": "(0 of 1600 draws repeat)"
+  },
+  {
+   "name": "Thread race, forced schedule",
+   "broken": true,
+   "note": "(69 of 80 draws repeat)"
+  },
+  {
+   "name": "Forced race with a lock: still repeats",
+   "broken": false,
+   "note": "(0 of 80 draws repeat)",
+   "repeats": 0,
+   "of": 80
+  },
+  {
+   "name": "Pieces of the old state appear in the coins",
+   "broken": false,
+   "note": "(0 of 4000 sessions; random expectation 0.0014, threshold >= 2)",
+   "value": 0,
+   "expected": 0.0014081597328186035,
+   "threshold": 2
+  },
+  {
+   "name": "Cross-session correlation: unbalanced bits",
+   "broken": false,
+   "note": "(ratio 0.499224, z -1.96, threshold |z| > 3.2905)",
+   "ratio": 0.49922375,
+   "z": -1.9637744269645634,
+   "threshold": 3.2905
+  },
+  {
+   "name": "Cross-session correlation: excess repeated 4-octet blocks",
+   "broken": false,
+   "note": "(0 repeats; birthday expectation 0.29, threshold >= 4)",
+   "value": 0,
+   "expected": 0.2910324838012457,
+   "threshold": 4
+  },
+  {
+   "name": "Timing depends on the state value",
+   "broken": false,
+   "note": "(|t| zero 0.66, one 0.08, threshold 4.5; median 1303/1276/1303 ns)",
+   "t_zero": -0.664267654332822,
+   "t_one": 0.07995883378664334,
+   "threshold": 4.5
+  },
+  {
+   "name": "Control: timing test misses a deliberately leaky variant",
+   "broken": false,
+   "note": "(|t| 57.36, median gap 53 ns; must hold for the timing test to mean anything)",
+   "t": 57.36169871713915,
+   "control": true
+  },
+  {
+   "name": "Ambiguous encoding: two different inputs encode the same",
+   "broken": false,
+   "note": ""
+  },
+  {
+   "name": "Every field has a fixed length of 32 octets",
+   "broken": false,
+   "note": "(if this holds, shifting a boundary is impossible)"
+  },
+  {
+   "name": "Next state is simply related to the coins",
+   "broken": false,
+   "note": "(0 of 3000 sessions)"
+  }
+ ],
+ "broken": [
+  "Fork: parent and child emit the same coins",
+  "Fork on RFC 8937: parent and child are equal",
+  "Thread race, forced schedule"
+ ]
+}

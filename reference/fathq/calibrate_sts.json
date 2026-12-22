@@ -1,0 +1,182 @@
+{
+ "generator": "SHAKE256(seed || idx_32bit), seed 'kalibrasi-sts-v1'",
+ "sequences": 1000,
+ "bits_per_sequence": 1000000,
+ "alpha": 0.01,
+ "statistics": {
+  "Frequency": {
+   "rejected": 15,
+   "of": 1000,
+   "rate": 0.015,
+   "wilson95": [
+    0.0091,
+    0.0246
+   ],
+   "p_binomial_vs_1pct": 0.1111,
+   "P_value_T": 0.365253,
+   "uniformity_ok": true,
+   "p_thin_proportion_100": 0.0642,
+   "p_thin_proportion_300": 0.039
+  },
+  "BlockFrequency": {
+   "rejected": 7,
+   "of": 1000,
+   "rate": 0.007,
+   "wilson95": [
+    0.0034,
+    0.0144
+   ],
+   "p_binomial_vs_1pct": 0.4264,
+   "P_value_T": 0.085587,
+   "uniformity_ok": true,
+   "p_thin_proportion_100": 0.0055,
+   "p_thin_proportion_300": 0.0003
+  },
+  "Runs": {
+   "rejected": 8,
+   "of": 1000,
+   "rate": 0.008,
+   "wilson95": [
+    0.0041,
+    0.0157
+   ],
+   "p_binomial_vs_1pct": 0.6343,
+   "P_value_T": 0.377007,
+   "uniformity_ok": true,
+   "p_thin_proportion_100": 0.0087,
+   "p_thin_proportion_300": 0.0008
+  },
+  "LongestRun": {
+   "rejected": 9,
+   "of": 1000,
+   "rate": 0.009,
+   "wilson95": [
+    0.0047,
+    0.017
+   ],
+   "p_binomial_vs_1pct": 0.8743,
+   "P_value_T": 0.131122,
+   "uniformity_ok": true,
+   "p_thin_proportion_100": 0.013,
+   "p_thin_proportion_300": 0.0018
+  },
+  "CusumFwd": {
+   "rejected": 11,
+   "of": 1000,
+   "rate": 0.011,
+   "wilson95": [
+    0.0062,
+    0.0196
+   ],
+   "p_binomial_vs_1pct": 0.7486,
+   "P_value_T": 0.653773,
+   "uniformity_ok": true,
+   "p_thin_proportion_100": 0.025,
+   "p_thin_proportion_300": 0.0066
+  },
+  "CusumRev": {
+   "rejected": 13,
+   "of": 1000,
+   "rate": 0.013,
+   "wilson95": [
+    0.0076,
+    0.0221
+   ],
+   "p_binomial_vs_1pct": 0.3364,
+   "P_value_T": 0.55646,
+   "uniformity_ok": true,
+   "p_thin_proportion_100": 0.042,
+   "p_thin_proportion_300": 0.0178
+  },
+  "ApproxEntropy": {
+   "rejected": 11,
+   "of": 1000,
+   "rate": 0.011,
+   "wilson95": [
+    0.0062,
+    0.0196
+   ],
+   "p_binomial_vs_1pct": 0.7486,
+   "P_value_T": 0.038062,
+   "uniformity_ok": true,
+   "p_thin_proportion_100": 0.025,
+   "p_thin_proportion_300": 0.0066
+  },
+  "Serial1": {
+   "rejected": 10,
+   "of": 1000,
+   "rate": 0.01,
+   "wilson95": [
+    0.0054,
+    0.0183
+   ],
+   "p_binomial_vs_1pct": 1.0,
+   "P_value_T": 0.666245,
+   "uniformity_ok": true,
+   "p_thin_proportion_100": 0.0184,
+   "p_thin_proportion_300": 0.0036
+  },
+  "Serial2": {
+   "rejected": 9,
+   "of": 1000,
+   "rate": 0.009,
+   "wilson95": [
+    0.0047,
+    0.017
+   ],
+   "p_binomial_vs_1pct": 0.8743,
+   "P_value_T": 0.94008,
+   "uniformity_ok": true,
+   "p_thin_proportion_100": 0.013,
+   "p_thin_proportion_300": 0.0018
+  },
+  "FFT": {
+   "rejected": 7,
+   "of": 1000,
+   "rate": 0.007,
+   "wilson95": [
+    0.0034,
+    0.0144
+   ],
+   "p_binomial_vs_1pct": 0.4264,
+   "P_value_T": 0.143686,
+   "uniformity_ok": true,
+   "p_thin_proportion_100": 0.0055,
+   "p_thin_proportion_300": 0.0003
+  },
+  "Rank": {
+   "rejected": 10,
+   "of": 1000,
+   "rate": 0.01,
+   "wilson95": [
+    0.0054,
+    0.0183
+   ],
+   "p_binomial_vs_1pct": 1.0,
+   "P_value_T": 0.777265,
+   "uniformity_ok": true,
+   "p_thin_proportion_100": 0.0184,
+   "p_thin_proportion_300": 0.0036
+  },
+  "NonOverlappingTemplate": {
+   "rejected": 10,
+   "of": 1000,
+   "rate": 0.01,
+   "wilson95": [
+    0.0054,
+    0.0183
+   ],
+   "p_binomial_vs_1pct": 1.0,
+   "P_value_T": 0.583145,
+   "uniformity_ok": true,
+   "p_thin_proportion_100": 0.0184,
+   "p_thin_proportion_300": 0.0036
+  }
+ },
+ "p_thin_ideal": {
+  "100": 0.0184,
+  "300": 0.0036
+ },
+ "expected_thin_per_stream_100": 0.257,
+ "seconds": 91
+}

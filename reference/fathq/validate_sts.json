@@ -1,0 +1,238 @@
+{
+ "cases": [
+  {
+   "section": "2.1.4",
+   "test": "Frequency, n=10",
+   "document": [
+    0.527089
+   ],
+   "sts_py": [
+    0.527089
+   ],
+   "match": true,
+   "expected_to_match": true
+  },
+  {
+   "section": "2.1.8",
+   "test": "Frequency, n=100",
+   "document": [
+    0.109599
+   ],
+   "sts_py": [
+    0.109599
+   ],
+   "match": true,
+   "expected_to_match": true
+  },
+  {
+   "section": "data.e",
+   "test": "Frequency, e 10^6 bits",
+   "document": [
+    0.953749
+   ],
+   "sts_py": [
+    0.953749
+   ],
+   "match": true,
+   "expected_to_match": true
+  },
+  {
+   "section": "2.2.4",
+   "test": "BlockFrequency, M=3",
+   "document": [
+    0.801252
+   ],
+   "sts_py": [
+    0.801252
+   ],
+   "match": true,
+   "expected_to_match": true
+  },
+  {
+   "section": "2.2.8",
+   "test": "BlockFrequency, M=10",
+   "document": [
+    0.706438
+   ],
+   "sts_py": [
+    0.706438
+   ],
+   "match": true,
+   "expected_to_match": true
+  },
+  {
+   "section": "2.3.4",
+   "test": "Runs, n=10",
+   "document": [
+    0.147232
+   ],
+   "sts_py": [
+    0.147232
+   ],
+   "match": true,
+   "expected_to_match": true
+  },
+  {
+   "section": "2.3.8",
+   "test": "Runs, n=100",
+   "document": [
+    0.500798
+   ],
+   "sts_py": [
+    0.500798
+   ],
+   "match": true,
+   "expected_to_match": true
+  },
+  {
+   "section": "2.4.4",
+   "test": "LongestRun, M=8, n=128",
+   "document": [
+    0.180598
+   ],
+   "sts_py": [
+    0.180598
+   ],
+   "match": true,
+   "expected_to_match": true
+  },
+  {
+   "section": "2.5.8",
+   "test": "Rank 32x32, e 10^5 bits",
+   "document": [
+    0.532069
+   ],
+   "sts_py": [
+    0.532069
+   ],
+   "match": true,
+   "expected_to_match": true
+  },
+  {
+   "section": "2.7.4",
+   "test": "NonOverlappingTemplate, B=001, N=2",
+   "document": [
+    0.344154
+   ],
+   "sts_py": [
+    0.344154
+   ],
+   "match": true,
+   "expected_to_match": true
+  },
+  {
+   "section": "2.11.6",
+   "test": "Serial, m=3, n=10",
+   "document": [
+    0.808792,
+    0.67032
+   ],
+   "sts_py": [
+    0.808792,
+    0.67032
+   ],
+   "match": true,
+   "expected_to_match": true
+  },
+  {
+   "section": "2.11.8",
+   "test": "Serial, m=2, e 10^6 bits",
+   "document": [
+    0.843764,
+    0.561915
+   ],
+   "sts_py": [
+    0.843764,
+    0.561915
+   ],
+   "match": true,
+   "expected_to_match": true
+  },
+  {
+   "section": "2.12.4",
+   "test": "ApproxEntropy, m=3, n=10",
+   "document": [
+    0.261961
+   ],
+   "sts_py": [
+    0.261961
+   ],
+   "match": true,
+   "expected_to_match": true
+  },
+  {
+   "section": "2.12.8",
+   "test": "ApproxEntropy, m=2, n=100",
+   "document": [
+    0.235301
+   ],
+   "sts_py": [
+    0.235301
+   ],
+   "match": true,
+   "expected_to_match": true
+  },
+  {
+   "section": "2.13.4",
+   "test": "Cusum forward, n=10",
+   "document": [
+    0.411659
+   ],
+   "sts_py": [
+    0.411659
+   ],
+   "match": true,
+   "expected_to_match": true
+  },
+  {
+   "section": "2.13.8",
+   "test": "Cusum forward, n=100",
+   "document": [
+    0.219194
+   ],
+   "sts_py": [
+    0.219194
+   ],
+   "match": true,
+   "expected_to_match": true
+  },
+  {
+   "section": "2.13.8",
+   "test": "Cusum backward, n=100",
+   "document": [
+    0.114866
+   ],
+   "sts_py": [
+    0.114866
+   ],
+   "match": true,
+   "expected_to_match": true
+  },
+  {
+   "section": "2.6.4",
+   "test": "DFT, n=10",
+   "document": [
+    0.029523
+   ],
+   "sts_py": [
+    0.46816
+   ],
+   "match": false,
+   "expected_to_match": false
+  },
+  {
+   "section": "2.6.8",
+   "test": "DFT, n=100",
+   "document": [
+    0.168669
+   ],
+   "sts_py": [
+    0.646355
+   ],
+   "match": false,
+   "expected_to_match": false
+  }
+ ],
+ "matched": 17,
+ "of": 17
+}

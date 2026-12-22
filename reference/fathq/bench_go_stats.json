@@ -1,0 +1,78 @@
+{
+ "note": "paired differences against rfc8937_xof_merged; bootstrap 10000 resamples, seed 20261220",
+ "rounds": 61,
+ "handshakes_per_round": 2000,
+ "base": "rfc8937_xof_merged",
+ "modes": [
+  {
+   "name": "rfc8937_hkdf_per_draw",
+   "median_us": 14.938,
+   "min_us": 13.715,
+   "median_diff_us": 14.1586,
+   "ci95": [
+    14.0086,
+    14.6241
+   ],
+   "positive": 61,
+   "of": 61,
+   "sign_test_p": 8.673617379884035e-19
+  },
+  {
+   "name": "rfc8937_hkdf_per_session",
+   "median_us": 7.488,
+   "min_us": 7.095,
+   "median_diff_us": 6.8507,
+   "ci95": [
+    6.7611,
+    7.013
+   ],
+   "positive": 61,
+   "of": 61,
+   "sign_test_p": 8.673617379884035e-19
+  },
+  {
+   "name": "rfc8937_xof_2stage",
+   "median_us": 0.954,
+   "min_us": 0.877,
+   "median_diff_us": 0.3246,
+   "ci95": [
+    0.3086,
+    0.3901
+   ],
+   "positive": 58,
+   "of": 61,
+   "sign_test_p": 3.2857397358476703e-14
+  },
+  {
+   "name": "rfc8937_xof_merged",
+   "median_us": 0.634,
+   "min_us": 0.585
+  },
+  {
+   "name": "qsh_hkdf",
+   "median_us": 15.98,
+   "min_us": 14.496,
+   "median_diff_us": 15.353,
+   "ci95": [
+    15.0173,
+    15.6577
+   ],
+   "positive": 61,
+   "of": 61,
+   "sign_test_p": 8.673617379884035e-19
+  },
+  {
+   "name": "fathq",
+   "median_us": 0.628,
+   "min_us": 0.591,
+   "median_diff_us": -0.0054,
+   "ci95": [
+    -0.0223,
+    0.0159
+   ],
+   "positive": 26,
+   "of": 61,
+   "sign_test_p": 0.30567741986311836
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "note": "hedging cost of one handshake (three 64-octet draws), microseconds",
+ "protocol": {
+  "draws_per_handshake": 3,
+  "octets_per_draw": 64,
+  "handshakes_per_round": 200,
+  "rounds": 61,
+  "mode_order": "shuffled every round",
+  "rfc8937": "signature cached as RFC 8937 Section 3 allows",
+  "qsh": "ratchet runs on every draw",
+  "c2": "one ratchet step per handshake, not per draw",
+  "excluded": "ML-KEM, X25519 and writing the state to disk"
+ },
+ "us_per_handshake": {
+  "rfc8937_cached": 25.11,
+  "rfc8937_session": 19.51,
+  "static": 19.88,
+  "qsh": 28.06,
+  "c1_fold": 27.87,
+  "c2_session": 20.53,
+  "c2_lite": 20.48
+ },
+ "diff_vs_rfc8937_cached": {
+  "rfc8937_session": {
+   "median": -5.6,
+   "ci95": [
+    -5.64,
+    -5.55
+   ],
+   "rounds_positive": 1,
+   "rounds_negative": 60,
+   "of": 61,
+   "sign_test_p": 0.0
+  },
+  "static": {
+   "median": -5.21,
+   "ci95": [
+    -5.26,
+    -5.14
+   ],
+   "rounds_positive": 0,
+   "rounds_negative": 61,
+   "of": 61,
+   "sign_test_p": 0.0
+  },
+  "qsh": {
+   "median": 2.94,
+   "ci95": [
+    2.87,
+    3.03
+   ],
+   "rounds_positive": 61,
+   "rounds_negative": 0,
+   "of": 61,
+   "sign_test_p": 0.0
+  },
+  "c1_fold": {
+   "median": 2.69,
+   "ci95": [
+    2.66,
+    2.8
+   ],
+   "rounds_positive": 61,
+   "rounds_negative": 0,
+   "of": 61,
+   "sign_test_p": 0.0
+  },
+  "c2_session": {
+   "median": -4.62,
+   "ci95": [
+    -4.69,
+    -4.55
+   ],
+   "rounds_positive": 0,
+   "rounds_negative": 61,
+   "of": 61,
+   "sign_test_p": 0.0
+  },
+  "c2_lite": {
+   "median": -4.65,
+   "ci95": [
+    -4.7,
+    -4.57
+   ],
+   "rounds_positive": 0,
+   "rounds_negative": 61,
+   "of": 61,
+   "sign_test_p": 0.0
+  }
+ },
+ "steal_pct_before": 0.0674,
+ "steal_pct_after": 0.0668
+}

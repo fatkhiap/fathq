@@ -1,0 +1,164 @@
+{
+ "note": "Summary of the author's independent re-run on a second machine, copied from the replication package output. The raw files are kept on that machine.",
+ "machine": {
+  "os": "Ubuntu 26.04 on Windows Subsystem for Linux",
+  "python": "3.14",
+  "go": "1.27.5",
+  "steal_pct": 0.0,
+  "cpu": "Intel Core Ultra 7 165U, 14 logical CPUs",
+  "wsl_memory": "7.5 GiB",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2"
+ },
+ "compare": {
+  "same": 65,
+  "differ": 0,
+  "check": 0
+ },
+ "tls": {
+  "rfc8937_opened": [
+   18,
+   18
+  ],
+  "control": {
+   "atk_rfc8937_16_noshor": false,
+   "atk_honest": false,
+   "atk_fathq_16_nosecret": false,
+   "atk_fathq_16_poscontrol": true
+  },
+  "forward": {
+   "static": [
+    3,
+    3
+   ],
+   "qsh": [
+    0,
+    3
+   ],
+   "fathq": [
+    0,
+    3
+   ],
+   "fathq_positive_control": [
+    3,
+    3
+   ]
+  },
+  "bench_ms": {
+   "honest_median": 0.825,
+   "weak": {
+    "diff": 0.01,
+    "ci95": [
+     0.005,
+     0.015
+    ]
+   },
+   "fathq_volatile": {
+    "diff": 0.01,
+    "ci95": [
+     0.004,
+     0.017
+    ]
+   },
+   "static": {
+    "diff": 0.018,
+    "ci95": [
+     0.013,
+     0.025
+    ]
+   },
+   "rfc8937_cached": {
+    "diff": 0.027,
+    "ci95": [
+     0.021,
+     0.033
+    ]
+   },
+   "qsh_volatile": {
+    "diff": 0.033,
+    "ci95": [
+     0.027,
+     0.04
+    ]
+   },
+   "rfc8937_uncached": {
+    "diff": 0.115,
+    "ci95": [
+     0.109,
+     0.12
+    ]
+   },
+   "fathq_durable": {
+    "diff": 0.076,
+    "ci95": [
+     0.068,
+     0.083
+    ]
+   },
+   "static_durable": {
+    "diff": 0.079,
+    "ci95": [
+     0.072,
+     0.087
+    ]
+   },
+   "qsh_durable": {
+    "diff": 0.094,
+    "ci95": [
+     0.085,
+     0.102
+    ]
+   }
+  }
+ },
+ "attack_fathq": {
+  "forced_race": [
+   65,
+   80
+  ],
+  "timing_control_t": 11.96,
+  "timing_control_ns": 41
+ },
+ "go_micro_us": {
+  "fathq_vs_rfc8937_xof_merged": 0.0115
+ },
+ "bench_durable_us": {
+  "c3_k1": 56.88,
+  "c3_k8": 32.72,
+  "c3_k64": 29.67,
+  "c3_k256": 27.14
+ },
+ "sts": {
+  "worked_examples": [
+   17,
+   17
+  ],
+  "seeded_streams_identical": true,
+  "calibration_identical": true
+ },
+ "poc2": {
+  "A_recovered": {
+   "16_bit": [
+    10,
+    10
+   ],
+   "20_bit": [
+    5,
+    5
+   ],
+   "24_bit": [
+    3,
+    3
+   ]
+  },
+  "negative_control_found": [
+   false,
+   false
+  ],
+  "compare_C2": {
+   "same": 24,
+   "differ": 0
+  },
+  "seconds": 559.1,
+  "note": "run with the fork start method"
+ }
+}

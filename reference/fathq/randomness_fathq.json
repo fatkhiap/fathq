@@ -1,0 +1,442 @@
+{
+ "sequences": 100,
+ "bits_per_sequence": 1000000,
+ "alpha": 0.01,
+ "seed": 20261221,
+ "proportion_interval": [
+  0.9602,
+  1.0198
+ ],
+ "streams": {
+  "urandom": {
+   "Frequency": {
+    "passed": "100/100",
+    "proportion": 1.0,
+    "proportion_in_interval": true,
+    "P_value_T": 0.867692,
+    "uniformity_ok": true
+   },
+   "BlockFrequency": {
+    "passed": "98/100",
+    "proportion": 0.98,
+    "proportion_in_interval": true,
+    "P_value_T": 0.055361,
+    "uniformity_ok": true
+   },
+   "Runs": {
+    "passed": "98/100",
+    "proportion": 0.98,
+    "proportion_in_interval": true,
+    "P_value_T": 0.224821,
+    "uniformity_ok": true
+   },
+   "LongestRun": {
+    "passed": "99/100",
+    "proportion": 0.99,
+    "proportion_in_interval": true,
+    "P_value_T": 0.739918,
+    "uniformity_ok": true
+   },
+   "CusumFwd": {
+    "passed": "100/100",
+    "proportion": 1.0,
+    "proportion_in_interval": true,
+    "P_value_T": 0.657933,
+    "uniformity_ok": true
+   },
+   "CusumRev": {
+    "passed": "100/100",
+    "proportion": 1.0,
+    "proportion_in_interval": true,
+    "P_value_T": 0.55442,
+    "uniformity_ok": true
+   },
+   "ApproxEntropy": {
+    "passed": "99/100",
+    "proportion": 0.99,
+    "proportion_in_interval": true,
+    "P_value_T": 0.262249,
+    "uniformity_ok": true
+   },
+   "Serial1": {
+    "passed": "99/100",
+    "proportion": 0.99,
+    "proportion_in_interval": true,
+    "P_value_T": 0.867692,
+    "uniformity_ok": true
+   },
+   "Serial2": {
+    "passed": "97/100",
+    "proportion": 0.97,
+    "proportion_in_interval": true,
+    "P_value_T": 0.851383,
+    "uniformity_ok": true
+   },
+   "FFT": {
+    "passed": "100/100",
+    "proportion": 1.0,
+    "proportion_in_interval": true,
+    "P_value_T": 0.289667,
+    "uniformity_ok": true
+   },
+   "Rank": {
+    "passed": "100/100",
+    "proportion": 1.0,
+    "proportion_in_interval": true,
+    "P_value_T": 0.007694,
+    "uniformity_ok": true
+   },
+   "NonOverlappingTemplate": {
+    "passed": "99/100",
+    "proportion": 0.99,
+    "proportion_in_interval": true,
+    "P_value_T": 0.955835,
+    "uniformity_ok": true
+   }
+  },
+  "fathq_healthy_rng": {
+   "Frequency": {
+    "passed": "100/100",
+    "proportion": 1.0,
+    "proportion_in_interval": true,
+    "P_value_T": 0.145326,
+    "uniformity_ok": true
+   },
+   "BlockFrequency": {
+    "passed": "100/100",
+    "proportion": 1.0,
+    "proportion_in_interval": true,
+    "P_value_T": 0.401199,
+    "uniformity_ok": true
+   },
+   "Runs": {
+    "passed": "98/100",
+    "proportion": 0.98,
+    "proportion_in_interval": true,
+    "P_value_T": 0.699313,
+    "uniformity_ok": true
+   },
+   "LongestRun": {
+    "passed": "100/100",
+    "proportion": 1.0,
+    "proportion_in_interval": true,
+    "P_value_T": 0.289667,
+    "uniformity_ok": true
+   },
+   "CusumFwd": {
+    "passed": "100/100",
+    "proportion": 1.0,
+    "proportion_in_interval": true,
+    "P_value_T": 0.779188,
+    "uniformity_ok": true
+   },
+   "CusumRev": {
+    "passed": "100/100",
+    "proportion": 1.0,
+    "proportion_in_interval": true,
+    "P_value_T": 0.897763,
+    "uniformity_ok": true
+   },
+   "ApproxEntropy": {
+    "passed": "99/100",
+    "proportion": 0.99,
+    "proportion_in_interval": true,
+    "P_value_T": 0.085587,
+    "uniformity_ok": true
+   },
+   "Serial1": {
+    "passed": "99/100",
+    "proportion": 0.99,
+    "proportion_in_interval": true,
+    "P_value_T": 0.699313,
+    "uniformity_ok": true
+   },
+   "Serial2": {
+    "passed": "99/100",
+    "proportion": 0.99,
+    "proportion_in_interval": true,
+    "P_value_T": 0.304126,
+    "uniformity_ok": true
+   },
+   "FFT": {
+    "passed": "100/100",
+    "proportion": 1.0,
+    "proportion_in_interval": true,
+    "P_value_T": 0.494392,
+    "uniformity_ok": true
+   },
+   "Rank": {
+    "passed": "98/100",
+    "proportion": 0.98,
+    "proportion_in_interval": true,
+    "P_value_T": 0.262249,
+    "uniformity_ok": true
+   },
+   "NonOverlappingTemplate": {
+    "passed": "95/100",
+    "proportion": 0.95,
+    "proportion_in_interval": false,
+    "P_value_T": 0.304126,
+    "uniformity_ok": true
+   }
+  },
+  "fathq_broken_rng": {
+   "Frequency": {
+    "passed": "100/100",
+    "proportion": 1.0,
+    "proportion_in_interval": true,
+    "P_value_T": 0.834308,
+    "uniformity_ok": true
+   },
+   "BlockFrequency": {
+    "passed": "99/100",
+    "proportion": 0.99,
+    "proportion_in_interval": true,
+    "P_value_T": 0.401199,
+    "uniformity_ok": true
+   },
+   "Runs": {
+    "passed": "97/100",
+    "proportion": 0.97,
+    "proportion_in_interval": true,
+    "P_value_T": 0.366918,
+    "uniformity_ok": true
+   },
+   "LongestRun": {
+    "passed": "98/100",
+    "proportion": 0.98,
+    "proportion_in_interval": true,
+    "P_value_T": 0.678686,
+    "uniformity_ok": true
+   },
+   "CusumFwd": {
+    "passed": "100/100",
+    "proportion": 1.0,
+    "proportion_in_interval": true,
+    "P_value_T": 0.383827,
+    "uniformity_ok": true
+   },
+   "CusumRev": {
+    "passed": "99/100",
+    "proportion": 0.99,
+    "proportion_in_interval": true,
+    "P_value_T": 0.171867,
+    "uniformity_ok": true
+   },
+   "ApproxEntropy": {
+    "passed": "100/100",
+    "proportion": 1.0,
+    "proportion_in_interval": true,
+    "P_value_T": 0.779188,
+    "uniformity_ok": true
+   },
+   "Serial1": {
+    "passed": "98/100",
+    "proportion": 0.98,
+    "proportion_in_interval": true,
+    "P_value_T": 0.739918,
+    "uniformity_ok": true
+   },
+   "Serial2": {
+    "passed": "98/100",
+    "proportion": 0.98,
+    "proportion_in_interval": true,
+    "P_value_T": 0.637119,
+    "uniformity_ok": true
+   },
+   "FFT": {
+    "passed": "98/100",
+    "proportion": 0.98,
+    "proportion_in_interval": true,
+    "P_value_T": 0.595549,
+    "uniformity_ok": true
+   },
+   "Rank": {
+    "passed": "99/100",
+    "proportion": 0.99,
+    "proportion_in_interval": true,
+    "P_value_T": 0.637119,
+    "uniformity_ok": true
+   },
+   "NonOverlappingTemplate": {
+    "passed": "100/100",
+    "proportion": 1.0,
+    "proportion_in_interval": true,
+    "P_value_T": 0.334538,
+    "uniformity_ok": true
+   }
+  },
+  "static_broken_rng": {
+   "Frequency": {
+    "passed": "97/100",
+    "proportion": 0.97,
+    "proportion_in_interval": true,
+    "P_value_T": 0.304126,
+    "uniformity_ok": true
+   },
+   "BlockFrequency": {
+    "passed": "98/100",
+    "proportion": 0.98,
+    "proportion_in_interval": true,
+    "P_value_T": 0.574903,
+    "uniformity_ok": true
+   },
+   "Runs": {
+    "passed": "100/100",
+    "proportion": 1.0,
+    "proportion_in_interval": true,
+    "P_value_T": 0.678686,
+    "uniformity_ok": true
+   },
+   "LongestRun": {
+    "passed": "99/100",
+    "proportion": 0.99,
+    "proportion_in_interval": true,
+    "P_value_T": 0.474986,
+    "uniformity_ok": true
+   },
+   "CusumFwd": {
+    "passed": "98/100",
+    "proportion": 0.98,
+    "proportion_in_interval": true,
+    "P_value_T": 0.699313,
+    "uniformity_ok": true
+   },
+   "CusumRev": {
+    "passed": "99/100",
+    "proportion": 0.99,
+    "proportion_in_interval": true,
+    "P_value_T": 0.699313,
+    "uniformity_ok": true
+   },
+   "ApproxEntropy": {
+    "passed": "100/100",
+    "proportion": 1.0,
+    "proportion_in_interval": true,
+    "P_value_T": 0.202268,
+    "uniformity_ok": true
+   },
+   "Serial1": {
+    "passed": "100/100",
+    "proportion": 1.0,
+    "proportion_in_interval": true,
+    "P_value_T": 0.699313,
+    "uniformity_ok": true
+   },
+   "Serial2": {
+    "passed": "99/100",
+    "proportion": 0.99,
+    "proportion_in_interval": true,
+    "P_value_T": 0.23681,
+    "uniformity_ok": true
+   },
+   "FFT": {
+    "passed": "98/100",
+    "proportion": 0.98,
+    "proportion_in_interval": true,
+    "P_value_T": 0.304126,
+    "uniformity_ok": true
+   },
+   "Rank": {
+    "passed": "98/100",
+    "proportion": 0.98,
+    "proportion_in_interval": true,
+    "P_value_T": 0.534146,
+    "uniformity_ok": true
+   },
+   "NonOverlappingTemplate": {
+    "passed": "99/100",
+    "proportion": 0.99,
+    "proportion_in_interval": true,
+    "P_value_T": 0.798139,
+    "uniformity_ok": true
+   }
+  },
+  "broken_rng_raw": {
+   "Frequency": {
+    "passed": "98/100",
+    "proportion": 0.98,
+    "proportion_in_interval": true,
+    "P_value_T": 0.262249,
+    "uniformity_ok": true
+   },
+   "BlockFrequency": {
+    "passed": "100/100",
+    "proportion": 1.0,
+    "proportion_in_interval": true,
+    "P_value_T": 0.534146,
+    "uniformity_ok": true
+   },
+   "Runs": {
+    "passed": "99/100",
+    "proportion": 0.99,
+    "proportion_in_interval": true,
+    "P_value_T": 0.55442,
+    "uniformity_ok": true
+   },
+   "LongestRun": {
+    "passed": "96/100",
+    "proportion": 0.96,
+    "proportion_in_interval": false,
+    "P_value_T": 0.003996,
+    "uniformity_ok": true
+   },
+   "CusumFwd": {
+    "passed": "98/100",
+    "proportion": 0.98,
+    "proportion_in_interval": true,
+    "P_value_T": 0.739918,
+    "uniformity_ok": true
+   },
+   "CusumRev": {
+    "passed": "98/100",
+    "proportion": 0.98,
+    "proportion_in_interval": true,
+    "P_value_T": 0.534146,
+    "uniformity_ok": true
+   },
+   "ApproxEntropy": {
+    "passed": "99/100",
+    "proportion": 0.99,
+    "proportion_in_interval": true,
+    "P_value_T": 0.23681,
+    "uniformity_ok": true
+   },
+   "Serial1": {
+    "passed": "99/100",
+    "proportion": 0.99,
+    "proportion_in_interval": true,
+    "P_value_T": 0.262249,
+    "uniformity_ok": true
+   },
+   "Serial2": {
+    "passed": "98/100",
+    "proportion": 0.98,
+    "proportion_in_interval": true,
+    "P_value_T": 0.657933,
+    "uniformity_ok": true
+   },
+   "FFT": {
+    "passed": "100/100",
+    "proportion": 1.0,
+    "proportion_in_interval": true,
+    "P_value_T": 0.108791,
+    "uniformity_ok": true
+   },
+   "Rank": {
+    "passed": "97/100",
+    "proportion": 0.97,
+    "proportion_in_interval": true,
+    "P_value_T": 0.202268,
+    "uniformity_ok": true
+   },
+   "NonOverlappingTemplate": {
+    "passed": "98/100",
+    "proportion": 0.98,
+    "proportion_in_interval": true,
+    "P_value_T": 0.010237,
+    "uniformity_ok": true
+   }
+  }
+ }
+}

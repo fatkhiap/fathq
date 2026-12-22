@@ -1,0 +1,17 @@
+{
+ "note": "microseconds per shake_256 call, 100-octet input",
+ "iterations_per_measurement": 20000,
+ "rounds": 21,
+ "us_per_call": {
+  "32": 0.629,
+  "136": 0.6683,
+  "137": 0.8554,
+  "192": 0.8515,
+  "224": 0.8723,
+  "272": 0.8868,
+  "273": 1.1166,
+  "408": 1.1402
+ },
+ "increase_192_to_224": 0.0208,
+ "increase_272_to_273": 0.2298
+}

@@ -1,0 +1,13 @@
+{
+ "runs": 200,
+ "first_seed": 20261221,
+ "alpha_per_detector": 0.001,
+ "fired": {
+  "partial_leak": 0,
+  "bit_balance": 0,
+  "repeated_4_octet_blocks": 0,
+  "timing": 0,
+  "timing_control_detected": 200
+ },
+ "seconds": 147
+}

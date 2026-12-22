@@ -1,0 +1,98 @@
+{
+ "stream": "fathq_broken_rng",
+ "sequences": 300,
+ "bits_per_sequence": 1000000,
+ "seed": 20261221,
+ "alpha": 0.01,
+ "proportion_interval": [
+  0.9728,
+  1.0072
+ ],
+ "seed_offset": 10000,
+ "tests": {
+  "Frequency": {
+   "passed": "295/300",
+   "proportion": 0.9833,
+   "proportion_in_interval": true,
+   "P_value_T": 0.487885,
+   "uniformity_ok": true
+  },
+  "BlockFrequency": {
+   "passed": "295/300",
+   "proportion": 0.9833,
+   "proportion_in_interval": true,
+   "P_value_T": 0.000365,
+   "uniformity_ok": true
+  },
+  "Runs": {
+   "passed": "298/300",
+   "proportion": 0.9933,
+   "proportion_in_interval": true,
+   "P_value_T": 0.425059,
+   "uniformity_ok": true
+  },
+  "LongestRun": {
+   "passed": "296/300",
+   "proportion": 0.9867,
+   "proportion_in_interval": true,
+   "P_value_T": 0.102526,
+   "uniformity_ok": true
+  },
+  "CusumFwd": {
+   "passed": "296/300",
+   "proportion": 0.9867,
+   "proportion_in_interval": true,
+   "P_value_T": 0.55442,
+   "uniformity_ok": true
+  },
+  "CusumRev": {
+   "passed": "296/300",
+   "proportion": 0.9867,
+   "proportion_in_interval": true,
+   "P_value_T": 0.520767,
+   "uniformity_ok": true
+  },
+  "ApproxEntropy": {
+   "passed": "297/300",
+   "proportion": 0.99,
+   "proportion_in_interval": true,
+   "P_value_T": 0.828458,
+   "uniformity_ok": true
+  },
+  "Serial1": {
+   "passed": "298/300",
+   "proportion": 0.9933,
+   "proportion_in_interval": true,
+   "P_value_T": 0.462245,
+   "uniformity_ok": true
+  },
+  "Serial2": {
+   "passed": "298/300",
+   "proportion": 0.9933,
+   "proportion_in_interval": true,
+   "P_value_T": 0.437274,
+   "uniformity_ok": true
+  },
+  "FFT": {
+   "passed": "298/300",
+   "proportion": 0.9933,
+   "proportion_in_interval": true,
+   "P_value_T": 0.437274,
+   "uniformity_ok": true
+  },
+  "Rank": {
+   "passed": "297/300",
+   "proportion": 0.99,
+   "proportion_in_interval": true,
+   "P_value_T": 0.685579,
+   "uniformity_ok": true
+  },
+  "NonOverlappingTemplate": {
+   "passed": "295/300",
+   "proportion": 0.9833,
+   "proportion_in_interval": true,
+   "P_value_T": 0.383827,
+   "uniformity_ok": true
+  }
+ }
+}

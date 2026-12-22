@@ -1,0 +1,26 @@
+{
+ "note": "microseconds per handshake: hedging only, plus the share of the durable write that falls on that handshake",
+ "protocol": {
+  "draws_per_handshake": 3,
+  "octets": 64,
+  "sessions_per_round": 400,
+  "rounds": 31,
+  "write": "temporary file, fsync, rename, fsync of the directory"
+ },
+ "us_per_handshake": {
+  "rfc8937_session": 19.86,
+  "c2_no_write": 20.88,
+  "c3_k1": 381.65,
+  "c3_k8": 69.6,
+  "c3_k64": 28.38,
+  "c3_k256": 23.73
+ },
+ "diff_vs_rfc8937_session": {
+  "rfc8937_session": 0.0,
+  "c2_no_write": 1.02,
+  "c3_k1": 361.79,
+  "c3_k8": 49.74,
+  "c3_k64": 8.52,
+  "c3_k256": 3.87
+ }
+}

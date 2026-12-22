@@ -1,0 +1,78 @@
+{
+ "note": {
+  "simulated": [
+   "Shor's algorithm (brute-force dlog, group ~2^20)",
+   "RNG failure (16-bit seed)"
+  ],
+  "real": [
+   "ML-KEM-768",
+   "X25519",
+   "KDF",
+   "RFC 8937 hedge",
+   "static hedge",
+   "FATH-Q"
+  ],
+  "ent_bits": 16
+ },
+ "B": {
+  "static": {
+   "found": false,
+   "guesses": 65536,
+   "seconds": 0.7
+  },
+  "fathq": {
+   "found": false,
+   "guesses": 65536,
+   "seconds": 0.6
+  },
+  "positive_control_fathq_S_known": {
+   "found": true,
+   "seed": 40111,
+   "guesses": 40960,
+   "seconds": 0.4
+  }
+ },
+ "C": {
+  "static_opened": "3 of 3",
+  "fathq_opened": "0 of 3",
+  "fathq_guesses_per_session": 65536,
+  "positive_control_fathq_S_i_known": {
+   "found": true,
+   "seed": 40111,
+   "guesses": 40960,
+   "seconds": 0.4
+  }
+ },
+ "D": {
+  "rfc8937": {
+   "same_peer_same_nonce": true,
+   "different_peer": true,
+   "fresh_nonce": true
+  },
+  "static": {
+   "same_peer_same_nonce": true,
+   "different_peer": true,
+   "fresh_nonce": true
+  },
+  "fathq": {
+   "same_peer_same_nonce": true,
+   "different_peer": false,
+   "fresh_nonce": false
+  }
+ },
+ "E": {
+  "rfc8937": {
+   "seed_found": 40111,
+   "guesses": 40960,
+   "seconds": 0.4,
+   "traffic_key_recovered": true
+  },
+  "fathq": {
+   "seed_found": null,
+   "guesses": 65536,
+   "seconds": 0.6,
+   "traffic_key_recovered": false
+  }
+ },
+ "total_seconds": 6.5
+}
