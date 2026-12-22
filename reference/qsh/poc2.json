@@ -1,0 +1,279 @@
+{
+ "note": {
+  "simulated": [
+   "Shor's algorithm (brute-force dlog in a group of order ~2^20)",
+   "RNG failure (ENT-bit seed, structure known to the attacker)"
+  ],
+  "real": [
+   "ML-KEM-768",
+   "X25519",
+   "KDF",
+   "RFC 8937 hedge",
+   "static hedge",
+   "QSH"
+  ],
+  "attacker_data": [
+   "pk",
+   "nonce",
+   "ct",
+   "sig_p",
+   "sig_q",
+   "sig_g",
+   "sig_pk",
+   "ent",
+   "tag1"
+  ],
+  "filter": "the last 32 ciphertext octets are the ephemeral X25519 public key, which is public"
+ },
+ "A_rfc8937_quantum_attacker": {
+  "16_bit": {
+   "trials": 10,
+   "succeeded": 10,
+   "guesses_median": 23040,
+   "guesses_min": 3072,
+   "guesses_max": 55296,
+   "seconds_median": 0.3,
+   "space": 65536,
+   "details": [
+    {
+     "seed": 19385,
+     "found": 19385,
+     "session_key_matches": true,
+     "guesses": 19456,
+     "search_seconds": 0.3,
+     "shor_seconds": 0.003
+    },
+    {
+     "seed": 36409,
+     "found": 36409,
+     "session_key_matches": true,
+     "guesses": 36864,
+     "search_seconds": 0.5,
+     "shor_seconds": 0.069
+    },
+    {
+     "seed": 47253,
+     "found": 47253,
+     "session_key_matches": true,
+     "guesses": 48128,
+     "search_seconds": 0.6,
+     "shor_seconds": 0.051
+    },
+    {
+     "seed": 19874,
+     "found": 19874,
+     "session_key_matches": true,
+     "guesses": 20480,
+     "search_seconds": 0.3,
+     "shor_seconds": 0.05
+    },
+    {
+     "seed": 5936,
+     "found": 5936,
+     "session_key_matches": true,
+     "guesses": 6144,
+     "search_seconds": 0.1,
+     "shor_seconds": 0.014
+    },
+    {
+     "seed": 8110,
+     "found": 8110,
+     "session_key_matches": true,
+     "guesses": 8192,
+     "search_seconds": 0.2,
+     "shor_seconds": 0.078
+    },
+    {
+     "seed": 55170,
+     "found": 55170,
+     "session_key_matches": true,
+     "guesses": 55296,
+     "search_seconds": 0.8,
+     "shor_seconds": 0.046
+    },
+    {
+     "seed": 24908,
+     "found": 24908,
+     "session_key_matches": true,
+     "guesses": 25600,
+     "search_seconds": 0.4,
+     "shor_seconds": 0.067
+    },
+    {
+     "seed": 51353,
+     "found": 51353,
+     "session_key_matches": true,
+     "guesses": 52224,
+     "search_seconds": 0.7,
+     "shor_seconds": 0.088
+    },
+    {
+     "seed": 2112,
+     "found": 2112,
+     "session_key_matches": true,
+     "guesses": 3072,
+     "search_seconds": 0.1,
+     "shor_seconds": 0.15
+    }
+   ]
+  },
+  "20_bit": {
+   "trials": 5,
+   "succeeded": 5,
+   "guesses_median": 425984,
+   "guesses_min": 32768,
+   "guesses_max": 884736,
+   "seconds_median": 4.7,
+   "space": 1048576,
+   "details": [
+    {
+     "seed": 625506,
+     "found": 625506,
+     "session_key_matches": true,
+     "guesses": 638976,
+     "search_seconds": 7.0,
+     "shor_seconds": 0.002
+    },
+    {
+     "seed": 297063,
+     "found": 297063,
+     "session_key_matches": true,
+     "guesses": 311296,
+     "search_seconds": 3.5,
+     "shor_seconds": 0.089
+    },
+    {
+     "seed": 878121,
+     "found": 878121,
+     "session_key_matches": true,
+     "guesses": 884736,
+     "search_seconds": 9.5,
+     "shor_seconds": 0.073
+    },
+    {
+     "seed": 421059,
+     "found": 421059,
+     "session_key_matches": true,
+     "guesses": 425984,
+     "search_seconds": 4.7,
+     "shor_seconds": 0.05
+    },
+    {
+     "seed": 20976,
+     "found": 20976,
+     "session_key_matches": true,
+     "guesses": 32768,
+     "search_seconds": 0.7,
+     "shor_seconds": 0.04
+    }
+   ]
+  },
+  "24_bit": {
+   "trials": 3,
+   "succeeded": 3,
+   "guesses_median": 11272192,
+   "guesses_min": 2097152,
+   "guesses_max": 12058624,
+   "seconds_median": 135.0,
+   "space": 16777216,
+   "details": [
+    {
+     "seed": 11914365,
+     "found": 11914365,
+     "session_key_matches": true,
+     "guesses": 12058624,
+     "search_seconds": 144.3,
+     "shor_seconds": 0.025
+    },
+    {
+     "seed": 11039906,
+     "found": 11039906,
+     "session_key_matches": true,
+     "guesses": 11272192,
+     "search_seconds": 135.0,
+     "shor_seconds": 0.027
+    },
+    {
+     "seed": 2023268,
+     "found": 2023268,
+     "session_key_matches": true,
+     "guesses": 2097152,
+     "search_seconds": 25.1,
+     "shor_seconds": 0.027
+    }
+   ]
+  }
+ },
+ "A_negative_control_healthy_rng": {
+  "found": null,
+  "guesses": 65536,
+  "seconds": 0.8,
+  "conclusion": "healthy RNG: the attack fails even with sk recovered"
+ },
+ "A_negative_control_no_shor": {
+  "found": null,
+  "guesses": 65536,
+  "seconds": 0.9,
+  "conclusion": "without key recovery a weak RNG alone is not enough"
+ },
+ "B_off_device_attacker": {
+  "static": {
+   "found": null,
+   "guesses": 65536,
+   "seconds": 0.7
+  },
+  "qsh": {
+   "found": null,
+   "guesses": 65536,
+   "seconds": 0.7
+  },
+  "positive_control_static_secret_known": {
+   "found": 15010,
+   "guesses": 15360,
+   "seconds": 0.2
+  }
+ },
+ "C_device_seizure": {
+  "static_past_sessions_recovered": "3/3",
+  "qsh_past_sessions_recovered": "0/3",
+  "positive_control_qsh_H_i_known": {
+   "found": 15644,
+   "guesses": 16384,
+   "seconds": 0.2
+  },
+  "note": "static: one hedge key for all sessions, so the whole past opens; qsh: H_i is erased, only H_j remains on the device"
+ },
+ "D_rollback_on_coins": {
+  "rfc8937": {
+   "replay_same_peer": true,
+   "replay_other_peer": true,
+   "replay_fresh_nonce": true
+  },
+  "static": {
+   "replay_same_peer": true,
+   "replay_other_peer": true,
+   "replay_fresh_nonce": true
+  },
+  "qsh": {
+   "replay_same_peer": true,
+   "replay_other_peer": false,
+   "replay_fresh_nonce": false
+  }
+ },
+ "E_tls13_hybrid_flow": {
+  "rfc8937": {
+   "seed_found": 63150,
+   "guesses": 63488,
+   "seconds": 0.8,
+   "handshake_traffic_key_recovered": true
+  },
+  "qsh": {
+   "seed_found": null,
+   "guesses": 65536,
+   "seconds": 0.8,
+   "handshake_traffic_key_recovered": false
+  },
+  "note": "The server encapsulates to the client key_share, exactly as X25519MLKEM768 does in TLS 1.3, and the server holds the long-term signing key that RFC 8937 hedges with."
+ },
+ "total_seconds": 342.6
+}

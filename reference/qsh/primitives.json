@@ -1,0 +1,23 @@
+{
+ "ed25519_sign": {
+  "median_us": 27.28,
+  "min_us": 26.55,
+  "n": 15
+ },
+ "mldsa65_sign": {
+  "median_us": 694.86,
+  "min_us": 599.78,
+  "n": 15
+ },
+ "hkdf_sha3_expand_32": {
+  "median_us": 2.59,
+  "min_us": 2.56,
+  "n": 15
+ },
+ "qsh_coins_64": {
+  "median_us": 9.39,
+  "min_us": 8.98,
+  "n": 15
+ },
+ "note": "cryptography/OpenSSL for Ed25519 and ML-DSA-65; HKDF-SHA3-256 via hashlib"
+}

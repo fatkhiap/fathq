@@ -1,0 +1,241 @@
+{
+ "rounds": 61,
+ "calls_per_round": 120,
+ "machine_before": {
+  "steal_jiffies": 119,
+  "idle_jiffies": 341894,
+  "total_jiffies": 348813,
+  "loadavg": [
+   "0.00",
+   "0.06",
+   "0.03"
+  ]
+ },
+ "hedge_only": {
+  "qsh": {
+   "median_ms": 0.0093,
+   "q1_ms": 0.0092,
+   "q3_ms": 0.0093,
+   "mad_ms": 0.0,
+   "min_ms": 0.0092,
+   "n": 61
+  },
+  "static": {
+   "median_ms": 0.0066,
+   "q1_ms": 0.0066,
+   "q3_ms": 0.0067,
+   "mad_ms": 0.0,
+   "min_ms": 0.0066,
+   "n": 61
+  },
+  "rfc8937_sig_cached": {
+   "median_ms": 0.0083,
+   "q1_ms": 0.0083,
+   "q3_ms": 0.0084,
+   "mad_ms": 0.0,
+   "min_ms": 0.0083,
+   "n": 61
+  },
+  "rfc8937_sig_uncached": {
+   "median_ms": 0.013,
+   "q1_ms": 0.013,
+   "q3_ms": 0.0132,
+   "mad_ms": 0.0,
+   "min_ms": 0.013,
+   "n": 61
+  }
+ },
+ "hedge_only_us": {
+  "qsh": 9.28,
+  "static": 6.64,
+  "rfc8937_sig_cached": 8.34,
+  "rfc8937_sig_uncached": 13.05
+ },
+ "encapsulation": {
+  "xwing_baseline_no_hedge": {
+   "median_ms": 3.3221,
+   "q1_ms": 3.2995,
+   "q3_ms": 3.3562,
+   "mad_ms": 0.0304,
+   "min_ms": 3.2708,
+   "n": 61
+  },
+  "qsh": {
+   "median_ms": 3.3188,
+   "q1_ms": 3.2991,
+   "q3_ms": 3.3543,
+   "mad_ms": 0.0223,
+   "min_ms": 3.2754,
+   "n": 61
+  },
+  "static": {
+   "median_ms": 3.3179,
+   "q1_ms": 3.2963,
+   "q3_ms": 3.3593,
+   "mad_ms": 0.0263,
+   "min_ms": 3.2748,
+   "n": 61
+  },
+  "rfc8937_sig_cached": {
+   "median_ms": 3.3294,
+   "q1_ms": 3.3043,
+   "q3_ms": 3.4063,
+   "mad_ms": 0.0368,
+   "min_ms": 3.2653,
+   "n": 61
+  },
+  "rfc8937_sig_uncached": {
+   "median_ms": 3.3308,
+   "q1_ms": 3.306,
+   "q3_ms": 3.3801,
+   "mad_ms": 0.0311,
+   "min_ms": 3.28,
+   "n": 61
+  }
+ },
+ "paired_diff_vs_baseline_us": {
+  "qsh": {
+   "median": 4.5,
+   "q1": -12.2,
+   "q3": 20.5,
+   "ci95_median": [
+    -0.1,
+    9.0
+   ],
+   "sign_test": {
+    "positive": 37,
+    "negative": 24,
+    "p": 0.123731
+   }
+  },
+  "static": {
+   "median": -3.6,
+   "q1": -30.8,
+   "q3": 22.0,
+   "ci95_median": [
+    -11.9,
+    6.4
+   ],
+   "sign_test": {
+    "positive": 27,
+    "negative": 34,
+    "p": 0.442626
+   }
+  },
+  "rfc8937_sig_cached": {
+   "median": 3.9,
+   "q1": -14.4,
+   "q3": 80.2,
+   "ci95_median": [
+    -4.0,
+    32.3
+   ],
+   "sign_test": {
+    "positive": 34,
+    "negative": 27,
+    "p": 0.442626
+   }
+  },
+  "rfc8937_sig_uncached": {
+   "median": 10.1,
+   "q1": -23.9,
+   "q3": 60.9,
+   "ci95_median": [
+    -1.1,
+    35.9
+   ],
+   "sign_test": {
+    "positive": 36,
+    "negative": 25,
+    "p": 0.200031
+   }
+  }
+ },
+ "diff_hedge_vs_qsh_us": {
+  "static": {
+   "median": -2.63,
+   "ci95_median": [
+    -2.65,
+    -2.62
+   ],
+   "sign_test": {
+    "positive": 0,
+    "negative": 61,
+    "p": 0.0
+   }
+  },
+  "rfc8937_sig_cached": {
+   "median": -0.94,
+   "ci95_median": [
+    -0.95,
+    -0.92
+   ],
+   "sign_test": {
+    "positive": 3,
+    "negative": 58,
+    "p": 0.0
+   }
+  },
+  "rfc8937_sig_uncached": {
+   "median": 3.77,
+   "ci95_median": [
+    3.75,
+    3.79
+   ],
+   "sign_test": {
+    "positive": 61,
+    "negative": 0,
+    "p": 0.0
+   }
+  }
+ },
+ "other": {
+  "keygen": {
+   "median_ms": 2.3606,
+   "q1_ms": 2.3467,
+   "q3_ms": 2.3798,
+   "mad_ms": 0.015,
+   "min_ms": 2.3259,
+   "n": 61
+  },
+  "decaps": {
+   "median_ms": 4.3564,
+   "q1_ms": 4.2872,
+   "q3_ms": 4.4019,
+   "mad_ms": 0.057,
+   "min_ms": 4.2451,
+   "n": 61
+  }
+ },
+ "size_octets": {
+  "pk": 1216,
+  "ct": 1120,
+  "ss": 32,
+  "hedge_state_qsh": 32,
+  "hedge_state_static": 40
+ },
+ "overhead_vs_baseline_pct_from_min": {
+  "qsh": 0.14,
+  "static": 0.12,
+  "rfc8937_sig_cached": -0.17,
+  "rfc8937_sig_uncached": 0.28
+ },
+ "protocol": {
+  "rfc8937_sig_cached": "H(Sig(sk, tag1)) is computed once when the object is created, as RFC 8937 Section 3 allows; each call is only Extract, Expand and the tag2 counter.",
+  "rfc8937_sig_uncached": "the signature is recomputed on every call; the worst case, not the form RFC 8937 describes.",
+  "signature": "a 20-bit ToySchnorr, far cheaper than a real signature, so the uncached figure here is a lower bound on the uncached cost.",
+  "qsh": "every call ratchets and erases the old state; writing the state to disk is not included.",
+  "static": "every call increments the counter; writing the counter to disk is not included."
+ },
+ "machine_after": {
+  "steal_jiffies": 188,
+  "idle_jiffies": 392128,
+  "total_jiffies": 416137,
+  "loadavg": [
+   "1.04",
+   "0.51",
+   "0.21"
+  ]
+ },
+ "steal_pct_during": 0.1025
+}
