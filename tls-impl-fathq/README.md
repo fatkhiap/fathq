@@ -64,7 +64,7 @@ protocol. The handshakes are ordinary TLS 1.3: the client is unmodified
 | `rfc8937` | `Expand(Extract(H(Sig(sk, tag1)), G(L)), tag2, n)`, `sk` is the certificate's Ed25519 key |
 | `static` | `Expand(K, lp("coins", r_os, counter), n)`, as in Appendix B of the Sullivan draft |
 | `qsh` | `Expand(H_i, lp("coins", r_os, peer_bind, i), n)`, then `H_i` is ratcheted |
-| `fathq` | `SHAKE256(lp("FATHQ-v1", "sesi", S_i, r_os, pb))`: coins and the next state `S_{i+1}` in one call |
+| `fathq` | `KMACXOF256(K = S_i, X = lp("sesi", r_os, pb), S = "FATHQ-v2")`, 256-octet state: coins and the next state `S_{i+1}` in one call |
 
 ## Read layout
 

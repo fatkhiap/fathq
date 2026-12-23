@@ -77,7 +77,7 @@ func cmdForward(args []string) {
 		case hedge.ModeFATHQ:
 			// FATH-Q ratchets inside Read; take the state from the result
 			b, err := hex.DecodeString(res.StateAfter)
-			if err != nil || len(b) != 32 {
+			if err != nil || len(b) != hedge.XState {
 				panic("forward: cannot read the fathq state after the handshake")
 			}
 			state = b
