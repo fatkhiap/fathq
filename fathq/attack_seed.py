@@ -40,24 +40,21 @@ def run_victim(rng, n_sessions):
 
 def walk_chain(record, limit):
     """Walk the chain forward from S_0 by guessing r_os."""
-    S = fathq._xof(fathq._lp(fathq.DOM, b"root", SEED), 32)
-    pfx = fathq._lp(fathq.DOM, b"sesi") + struct.pack(">I", 32)
-    l32 = struct.pack(">I", 32)
-    need = 3 * 64 + 32
+    S = fathq.fathq_root(SEED)
     found, guesses = [], []
     for r in record:
         hit = None
         for v in range(limit):
-            out = fathq._xof(pfx + S + l32 + candidate(v, 32) + l32 + r["pb"], need)
-            if out[:64] == r["coins0"]:
-                hit = (v, out)
+            c, nxt = fathq.fathq_session(S, candidate(v, 32), r["pb"], 3 * 64)
+            if c[:64] == r["coins0"]:
+                hit = (v, nxt)
                 break
         if hit is None:
             found.append(False)
             break
         found.append(True)
         guesses.append(hit[0] + 1)
-        S = hit[1][-32:]             # the chain advances without touching the device
+        S = hit[1]                   # the chain advances without touching the device
     return found, guesses
 
 
@@ -88,7 +85,7 @@ def main():
     snap, rec = run_victim(weak_rng(E_BITS, []), SESSIONS)
     S_final = snap[0]
     hits = sum(1 for r in rec
-               if fathq._xof(fathq._lp(fathq.DOM, b"root", S_final), 32)[:8] == r["coins0"][:8])
+               if fathq.fathq_root(S_final)[:8] == r["coins0"][:8])
     out["C_no_seed_final_state_only"] = {
         "sessions": SESSIONS,
         "sessions_opened": hits,

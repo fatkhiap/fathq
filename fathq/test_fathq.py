@@ -60,17 +60,16 @@ h.begin_session(broken, PB)
 Sx = h.snapshot()[0]
 guesses = set()
 for _ in range(64):                 # the attacker runs the chain 64 steps forward
-    out = fathq._xof(fathq._lp(fathq.DOM, b'sesi', Sx, broken(32), PB), 3 * 64 + 32)
+    out, Sx = fathq.fathq_session(Sx, broken(32), PB, 3 * 64)
     for j in range(3):
         guesses.add(out[j * 64:(j + 1) * 64])
-    Sx = out[-32:]
 check('Forward security: 0 of 5 past coins can be derived',
       not any(x in guesses for x in past))
 
 # 6. positive control for test 5
 h2 = fathq.HedgeFATHQ(b'benih')
 S0 = h2.snapshot()[0]
-out = fathq._xof(h2._pfx + S0 + h2._len32 + broken(32) + h2._len32 + PB, 3 * 64 + 32)
+out, _ = fathq.fathq_session(S0, broken(32), PB, 3 * 64)
 check('Positive control: with that session state the first coins are found',
       out[:64] == past[0])
 
@@ -110,12 +109,21 @@ forged = fathq._xof(fathq._lp(sh) + struct.pack('>I', 32) + broken(32)
 check('Negative control: RFC 8937 recovered by the simulated quantum attacker',
       forged[:64] == real, '(sk recovered: %d)' % sk)
 
-# 10. absorbed input stays within one block
+# 10. the state is longer than the rate, as the security argument needs
 h = fathq.HedgeFATHQ(b'benih')
-size = len(h._pfx + h.S + h._len32 + broken(32) + h._len32 + PB)
-check('Absorbed input is %d octets, below the 136-octet rate' % size, size <= fathq.RATE)
+check('State is %d octets, longer than the 136-octet rate' % len(h.S),
+      len(h.S) == fathq.STATE and fathq.STATE > fathq.RATE)
 
-# 11. cost of peer_bind when it has to be computed separately
+# 11. the next state is the KMACXOF256 output after the coins
+h = fathq.HedgeFATHQ(b'benih')
+S0 = h.S
+h.begin_session(broken, PB)
+from kmac import kmacxof256
+ref = kmacxof256(S0, fathq._lp(b'sesi', broken(32), PB), 192 + fathq.STATE, b'FATHQ-v2')
+check('Session output equals KMACXOF256(S, lp("sesi", r_os, pb))',
+      bytes(h._buf) == ref[:192] and h.S == ref[192:])
+
+# 12. cost of peer_bind when it has to be computed separately
 t0 = time.perf_counter()
 for _ in range(20000):
     fathq.peer_bind(PK, b'nonce')

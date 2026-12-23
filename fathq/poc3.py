@@ -48,10 +48,7 @@ def coins_static(hedge_key, ctr, seed, n=64):
 
 
 def coins_fathq(S, pb, seed, n=64):
-    data = (fathq._lp(fathq.DOM, b'sesi') + struct.pack('>I', 32) + S
-            + struct.pack('>I', 32) + weak_r_os(seed)
-            + struct.pack('>I', len(pb)) + pb)
-    return fathq._xof(data, 3 * 64 + 32)[:n]
+    return fathq.fathq_session(S, weak_r_os(seed), pb, 3 * 64)[0][:n]
 
 
 def _scan(job):
