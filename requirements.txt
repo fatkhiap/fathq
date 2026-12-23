@@ -2,3 +2,4 @@
 numpy==2.5.5
 kyber-py==1.2.0
 cryptography==51.0.1
+pycryptodome==4.8.0

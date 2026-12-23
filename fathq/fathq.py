@@ -3,8 +3,11 @@ import hashlib
 import os
 import struct
 
-DOM = b"FATHQ-v1"
-RATE = 136          # SHAKE256 rate in octets
+from kmac import kmacxof256
+
+DOM = b"FATHQ-v2"   # KMAC customization string, the same for every call
+STATE = 256         # chain state in octets; must exceed the 136-octet rate
+RATE = 136          # SHAKE256 / cSHAKE256 rate in octets
 
 
 def _lp(*parts):
@@ -19,6 +22,19 @@ def peer_bind(pk, nonce=b""):
     return _xof(_lp(DOM + b"/peer", pk, nonce), 32)
 
 
+def fathq_root(seed):
+    return _xof(_lp(DOM, b"root", seed), STATE)
+
+
+def fathq_session(S, r_os, pb, ncoins):
+    out = kmacxof256(S, _lp(b"sesi", r_os, pb), ncoins + STATE, DOM)
+    return out[:ncoins], out[ncoins:]
+
+
+def fathq_fork(S, pid):
+    return kmacxof256(S, _lp(b"fork", struct.pack(">I", pid)), STATE, DOM)
+
+
 class HedgeFATHQ:
     """One ratchet step per session. Re-keys in a forked child; callers sharing an
     instance across threads need a lock.
@@ -28,17 +44,13 @@ class HedgeFATHQ:
     per_session = True
 
     def __init__(self, seed, L=32, draws=3, n=64, fork_safe=True):
-        self.S = _xof(_lp(DOM, b"root", seed), 32)
+        self.S = fathq_root(seed)
         self.i, self.L = 0, L
         self.draws, self.n = draws, n
         self._buf, self._off = b"", 0
-        self._need = draws * n + 32
-        blocks = -(-self._need // RATE)
-        self.output_blocks = blocks
-        self.block_slack = blocks * RATE - self._need
-        # fixed prefix of lp(DOM, "sesi", S, r_os, pb); "sesi" is part of the spec
-        self._pfx = _lp(DOM, b"sesi") + struct.pack(">I", 32)
-        self._len32 = struct.pack(">I", 32)
+        self._ncoins = draws * n
+        self._need = self._ncoins + STATE
+        self.output_blocks = -(-self._need // RATE)
         self._pid = os.getpid()
         if fork_safe and hasattr(os, "register_at_fork"):
             os.register_at_fork(after_in_child=self._rekey_after_fork)
@@ -47,20 +59,14 @@ class HedgeFATHQ:
         if self.S is None:
             return
         self._pid = os.getpid()
-        self.S = _xof(_lp(DOM, b"fork", self.S,
-                          struct.pack(">I", self._pid)), 32)
+        self.S = fathq_fork(self.S, self._pid)
         self._buf, self._off = b"", 0
 
     def begin_session(self, rng, peer_bind=b""):
         if self.S is None:
             raise RuntimeError("state already erased")
-        data = (self._pfx + self.S + self._len32 + rng(self.L)
-                + self._len32 + peer_bind)
-        if len(data) > RATE:
-            raise RuntimeError("absorbed input exceeds one block: %d" % len(data))
-        out = _xof(data, self._need)       # the sponge object is dropped here
-        self.S = out[-32:]
-        self._buf, self._off = out[:-32], 0
+        self._buf, self.S = fathq_session(self.S, rng(self.L), peer_bind, self._ncoins)
+        self._off = 0
         self.i += 1
 
     def coins(self, rng, peer_bind=b"", n=64):
