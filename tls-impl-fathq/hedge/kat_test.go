@@ -12,6 +12,12 @@ import (
 // katFile is testdata/kat_fathq.json, written by fathq/kat_fathq.py.
 type katFile struct {
 	Dom  string `json:"dom"`
+	NIST []struct {
+		Key    string `json:"key"`
+		X      string `json:"x"`
+		Custom string `json:"custom"`
+		MAC    string `json:"mac"`
+	} `json:"nist_kmac256"`
 	Root []struct {
 		Seed, S0 string
 	} `json:"root"`
@@ -56,6 +62,12 @@ func TestKATFATHQ(t *testing.T) {
 	if k.Dom != XDom {
 		t.Fatalf("domain %q, want %q", k.Dom, XDom)
 	}
+	for i, v := range k.NIST {
+		got := KMAC256(unhex(t, v.Key), unhex(t, v.X), len(v.MAC)/2, []byte(v.Custom))
+		if hex.EncodeToString(got) != v.MAC {
+			t.Errorf("NIST KMAC256 sample %d: got %x", i+4, got)
+		}
+	}
 	for _, v := range k.Root {
 		if got := FATHQRoot(unhex(t, v.Seed)); !bytes.Equal(got, unhex(t, v.S0)) {
 			t.Errorf("root seed=%s: got %x", v.Seed, got)
@@ -88,6 +100,6 @@ func TestKATFATHQ(t *testing.T) {
 	if hex.EncodeToString(S) != k.Chain.SFinal {
 		t.Errorf("chain final state: mismatch")
 	}
-	t.Logf("KAT FATH-Q: %d root, %d fork, %d session, chain of %d: all match",
-		len(k.Root), len(k.Fork), len(k.Session), len(k.Chain.Trace))
+	t.Logf("KAT FATH-Q: %d NIST KMAC256, %d root, %d fork, %d session, chain of %d: all match",
+		len(k.NIST), len(k.Root), len(k.Fork), len(k.Session), len(k.Chain.Trace))
 }

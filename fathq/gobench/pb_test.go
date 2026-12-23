@@ -6,7 +6,7 @@ import (
 )
 
 var keyShare = make([]byte, 1216)
-var sink []byte
+var pbSink []byte
 
 func BenchmarkPeerBindKeyShare(b *testing.B) {
 	for i := 0; i < b.N; i++ {
@@ -14,7 +14,7 @@ func BenchmarkPeerBindKeyShare(b *testing.B) {
 		h.Write(keyShare)
 		out := make([]byte, 32)
 		h.Read(out)
-		sink = out
+		pbSink = out
 	}
 }
 
@@ -25,6 +25,6 @@ func BenchmarkPeerBindClientRandom(b *testing.B) {
 		h.Write(cr)
 		out := make([]byte, 32)
 		h.Read(out)
-		sink = out
+		pbSink = out
 	}
 }

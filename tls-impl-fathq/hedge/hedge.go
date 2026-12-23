@@ -25,12 +25,14 @@ const (
 // L is the number of OS-random bytes RFC 8937 feeds into Extract.
 const L = 32
 
-// FATH-Q parameters: XDraws*XN octets of coins per session, then the 32-octet
-// next state from the same squeeze.
+// FATH-Q parameters: XDraws*XN octets of coins per session, then the
+// XState-octet next state from the same KMACXOF256 output. XState must exceed
+// the 136-octet rate for the post-quantum PRF bound to apply.
 const (
-	XDom   = "FATHQ-v1"
+	XDom   = "FATHQ-v2"
 	XDraws = 3
 	XN     = 64
+	XState = 256
 )
 
 func shake(in []byte, outLen int) []byte {
@@ -43,21 +45,23 @@ func shake(in []byte, outLen int) []byte {
 
 // FATHQRoot derives the FATH-Q chain root from a provisioning seed.
 func FATHQRoot(seed []byte) []byte {
-	return shake(LP([]byte(XDom), []byte("root"), seed), 32)
+	return shake(LP([]byte(XDom), []byte("root"), seed), XState)
 }
 
-// FATHQSession absorbs (state, r_os, pb) in one SHAKE256 call and returns the
-// session coins and the next state. The caller drops the old state.
+// FATHQSession runs one KMACXOF256 call keyed with the state over
+// lp("sesi", r_os, pb) and returns the session coins and the next state. The
+// caller drops the old state.
 func FATHQSession(state, osr, pb []byte) (coins, next []byte) {
-	out := shake(LP([]byte(XDom), []byte("sesi"), state, osr, pb), XDraws*XN+32)
-	return out[:len(out)-32], out[len(out)-32:]
+	n := XDraws * XN
+	out := KMACXOF256(state, LP([]byte("sesi"), osr, pb), n+XState, []byte(XDom))
+	return out[:n], out[n:]
 }
 
 // FATHQFork re-keys the chain in a forked child.
 func FATHQFork(state []byte, id uint32) []byte {
 	var b [4]byte
 	binary.BigEndian.PutUint32(b[:], id)
-	return shake(LP([]byte(XDom), []byte("fork"), state, b[:]), 32)
+	return KMACXOF256(state, LP([]byte("fork"), b[:]), XState, []byte(XDom))
 }
 
 // LP is the injective length-prefixed encoding used throughout: each part is

@@ -22,7 +22,8 @@ var sink byte
 const (
 	draws      = 3
 	n          = 64
-	need       = draws*n + 32
+	need       = draws*n + 32 // FATH-Q v1: 32-octet state
+	stateLen   = 256          // FATH-Q: state longer than the 136-octet rate
 	rounds     = 61
 	handshakes = 2000
 )
@@ -78,10 +79,41 @@ func qshDraw(state, ros, peerBind []byte) ([]byte, []byte) {
 	return out, next
 }
 
-// FATH-Q: one SHAKE256 call for the coins and the next state.
+// FATH-Q: one KMACXOF256 call keyed with the 256-octet state gives the coins
+// and the next state.
 func fathqSession(state, ros, peerBind []byte) ([]byte, []byte) {
+	h := sha3.NewCSHAKE256([]byte("KMAC"), []byte("FATHQ-v2"))
+	h.Write(kmacKey(state))
+	h.Write(lp([]byte("sesi"), ros, peerBind))
+	h.Write([]byte{0, 1}) // right_encode(0)
+	out := make([]byte, draws*n+stateLen)
+	h.Read(out)
+	return out[:draws*n], out[draws*n:]
+}
+
+// The earlier FATH-Q v1, one SHAKE256 call with a 32-octet state, kept to show
+// what the longer state costs.
+func fathqV1Session(state, ros, peerBind []byte) ([]byte, []byte) {
 	out := xof(lp([]byte("FATHQ-v1"), []byte("sesi"), state, ros, peerBind), need)
 	return out[:draws*n], out[draws*n:]
+}
+
+// kmacKey is bytepad(encode_string(key), 136) from SP 800-185, for keys under
+// 8 KiB.
+func kmacKey(key []byte) []byte {
+	bits := uint64(8 * len(key))
+	z := []byte{1, 136}
+	switch {
+	case bits < 1<<8:
+		z = append(z, 1, byte(bits))
+	default:
+		z = append(z, 2, byte(bits>>8), byte(bits))
+	}
+	z = append(z, key...)
+	if r := len(z) % 136; r != 0 {
+		z = append(z, make([]byte, 136-r)...)
+	}
+	return z
 }
 
 type row struct {
@@ -100,19 +132,24 @@ func median(v []float64) float64 {
 func main() {
 	sigHash := make([]byte, 32)
 	state := make([]byte, 32)
+	state256 := make([]byte, stateLen)
 	ros := make([]byte, 32)
 	peerBind := make([]byte, 32)
 	rand.Read(sigHash)
 	rand.Read(state)
+	rand.Read(state256)
 	rand.Read(ros)
 	rand.Read(peerBind)
 	tag2 := make([]byte, 8)
 
 	modes := []string{"rfc8937_hkdf_per_draw", "rfc8937_hkdf_per_session",
-		"rfc8937_xof_2stage", "rfc8937_xof_merged", "qsh_hkdf", "fathq"}
+		"rfc8937_xof_2stage", "rfc8937_xof_merged", "qsh_hkdf", "fathq", "fathq_v1"}
 
 	run := func(mode string) float64 {
 		st := append([]byte(nil), state...)
+		if mode == "fathq" {
+			st = append([]byte(nil), state256...)
+		}
 		t0 := time.Now()
 		for i := 0; i < handshakes; i++ {
 			binary.BigEndian.PutUint64(tag2, uint64(i))
@@ -142,6 +179,9 @@ func main() {
 				}
 			case "fathq":
 				c, st = fathqSession(st, ros, peerBind)
+				sink ^= c[0]
+			case "fathq_v1":
+				c, st = fathqV1Session(st, ros, peerBind)
 				sink ^= c[0]
 			}
 		}
