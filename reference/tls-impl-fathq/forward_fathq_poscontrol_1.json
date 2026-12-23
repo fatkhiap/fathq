@@ -5,7 +5,7 @@
  "target_epoch": 0,
  "attacker_state_source": "positive control: hedge state of the target handshake itself",
  "past_session_recovered": true,
- "guesses": 30130,
- "seconds": 0.059392206,
+ "guesses": 51964,
+ "seconds": 0.099932873,
  "handshake_traffic_secret_matches_keylog": true
 }

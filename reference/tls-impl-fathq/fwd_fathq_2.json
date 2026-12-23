@@ -6,6 +6,6 @@
  "attacker_state_source": "hedge state after handshake 3",
  "past_session_recovered": false,
  "guesses": 65536,
- "seconds": 0.129615182,
+ "seconds": 0.113640443,
  "handshake_traffic_secret_matches_keylog": false
 }

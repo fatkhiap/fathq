@@ -4,19 +4,19 @@
   "sessions": 5,
   "sessions_opened": 5,
   "guesses_per_session": [
-   61252,
-   39792,
-   14948,
-   34674,
-   23016
+   41787,
+   48841,
+   65408,
+   10478,
+   43857
   ],
-  "seconds": 0.35
+  "seconds": 2.59
  },
  "B_healthy_rng_seed_leaked": {
   "sessions": 5,
   "sessions_opened": 0,
   "guess_limit": 65536,
-  "seconds": 0.18
+  "seconds": 0.94
  },
  "C_no_seed_final_state_only": {
   "sessions": 5,

@@ -5,7 +5,7 @@
  "target_epoch": 0,
  "attacker_state_source": "hedge state after handshake 3",
  "past_session_recovered": true,
- "guesses": 20562,
- "seconds": 0.058214424,
+ "guesses": 3311,
+ "seconds": 0.007548268,
  "handshake_traffic_secret_matches_keylog": true
 }

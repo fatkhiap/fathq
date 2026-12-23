@@ -19,13 +19,13 @@
   },
   {
    "name": "Thread race: some coins are issued twice",
-   "broken": false,
-   "note": "(0 of 1600 draws repeat)"
+   "broken": true,
+   "note": "(1391 of 1600 draws repeat)"
   },
   {
    "name": "Thread race, forced schedule",
    "broken": true,
-   "note": "(69 of 80 draws repeat)"
+   "note": "(68 of 80 draws repeat)"
   },
   {
    "name": "Forced race with a lock: still repeats",
@@ -37,17 +37,17 @@
   {
    "name": "Pieces of the old state appear in the coins",
    "broken": false,
-   "note": "(0 of 4000 sessions; random expectation 0.0014, threshold >= 2)",
+   "note": "(0 of 4000 sessions; random expectation 0.0113, threshold >= 2)",
    "value": 0,
-   "expected": 0.0014081597328186035,
+   "expected": 0.011265277862548828,
    "threshold": 2
   },
   {
    "name": "Cross-session correlation: unbalanced bits",
    "broken": false,
-   "note": "(ratio 0.499224, z -1.96, threshold |z| > 3.2905)",
-   "ratio": 0.49922375,
-   "z": -1.9637744269645634,
+   "note": "(ratio 0.500418, z +1.06, threshold |z| > 3.2905)",
+   "ratio": 0.500418125,
+   "z": 1.0577818773263228,
    "threshold": 3.2905
   },
   {
@@ -61,16 +61,17 @@
   {
    "name": "Timing depends on the state value",
    "broken": false,
-   "note": "(|t| zero 0.66, one 0.08, threshold 4.5; median 1303/1276/1303 ns)",
-   "t_zero": -0.664267654332822,
-   "t_one": 0.07995883378664334,
+   "note": "(|t| zero 2.55, one 1.14, threshold 4.5; median 10500/10434/10509 ns)",
+   "t_zero": -2.5475040906882493,
+   "t_one": -1.1388637322283002,
    "threshold": 4.5
   },
   {
    "name": "Control: timing test misses a deliberately leaky variant",
    "broken": false,
-   "note": "(|t| 57.36, median gap 53 ns; must hold for the timing test to mean anything)",
-   "t": 57.36169871713915,
+   "note": "(|t| 96.61, planted leak 210 ns, median gap 339 ns; must hold for the timing test to mean anything)",
+   "t": 96.6099834916051,
+   "leak_ns": 210,
    "control": true
   },
   {
@@ -79,9 +80,9 @@
    "note": ""
   },
   {
-   "name": "Every field has a fixed length of 32 octets",
+   "name": "Every field has a fixed length",
    "broken": false,
-   "note": "(if this holds, shifting a boundary is impossible)"
+   "note": "(state 256 octets, r_os and pb 32; if this holds, shifting a boundary is impossible)"
   },
   {
    "name": "Next state is simply related to the coins",
@@ -92,6 +93,7 @@
  "broken": [
   "Fork: parent and child emit the same coins",
   "Fork on RFC 8937: parent and child are equal",
+  "Thread race: some coins are issued twice",
   "Thread race, forced schedule"
  ]
 }
